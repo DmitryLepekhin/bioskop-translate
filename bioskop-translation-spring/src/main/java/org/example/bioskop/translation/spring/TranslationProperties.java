@@ -46,7 +46,7 @@ public record TranslationProperties(
         String model
     ) {
         public OpenAi {
-            model = model == null || model.isBlank() ? "gpt-4.1-mini" : model;
+            model = model == null || model.isBlank() ? "gpt-6.1-terra" : model;
         }
     }
 

@@ -114,14 +114,25 @@ public class OpenAiTranslationClient implements AiTranslationClient {
     }
 
     private String buildInstructions(TranslationBatchRequest request) {
-        String style = request.format().name().equals("ADAPTED")
-            ? "Adapt tone, idioms, humor, and character voice while preserving cue boundaries."
-            : "Translate faithfully and stay close to the original subtitle text.";
         return """
-            Translate subtitle cues from %s to %s. %s
-            Return only JSON with shape {"translations":[{"cueId":1,"text":"..."}]}.
-            Do not add, remove, merge, split, or renumber cues.
-            """.formatted(request.sourceLang(), request.targetLang(), style);
+            Translate subtitle cues from %s to %s for a language-learning app focused on spoken English and shadowing.
+
+            Translation requirements:
+            - Use the context of the entire story or dialogue.
+            - Produce natural, accurate translations while staying as close to the original meaning and wording as possible.
+            - Preserve the conversational style, tone, humor, and emotional nuances.
+            - Translate idioms, phrasal verbs, and colloquial expressions according to their meaning in context, not literally.
+            - Do not omit details, add explanations, or unnecessarily paraphrase the original text.
+            - Maintain consistency in names, terminology, grammatical gender, and forms of address throughout the story.
+            - Determine the speaker's gender from context. If it cannot be determined, use gender-neutral wording where natural.
+            - Ensure that sentences spanning multiple cues read naturally together.
+            - For Serbian, always use the Latin alphabet (latinica) and the Ekavian variant (ekavica). Never use Cyrillic.
+
+            Output requirements:
+            - Return only valid JSON with shape {"translations":[{"cueId":1,"text":"..."}]}.
+            - Preserve all cue IDs and their original order.
+            - Do not add, remove, merge, split, or renumber cues, or move content between them.
+            """.formatted(request.sourceLang(), request.targetLang());
     }
 
     private String buildInput(TranslationBatchRequest request) throws IOException {

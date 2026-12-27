@@ -47,6 +47,12 @@ class OpenAiTranslationClientTest {
         List<CueTranslation> translations = client.translateBatch(request());
 
         JsonNode body = OBJECT_MAPPER.readTree(httpClient.capturedBody());
+        String instructions = body.path("instructions").asText();
+        assertTrue(instructions.startsWith("Translate subtitle cues from en to fr for a language-learning app "
+            + "focused on spoken English and shadowing."));
+        assertTrue(instructions.contains("For Serbian, always use the Latin alphabet (latinica) "
+            + "and the Ekavian variant (ekavica). Never use Cyrillic."));
+        assertTrue(instructions.contains("Preserve all cue IDs and their original order."));
         assertTrue(body.path("input").isTextual());
 
         JsonNode input = OBJECT_MAPPER.readTree(body.path("input").asText());
