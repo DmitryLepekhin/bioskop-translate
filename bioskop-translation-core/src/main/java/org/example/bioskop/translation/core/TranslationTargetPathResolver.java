@@ -3,15 +3,18 @@ package org.example.bioskop.translation.core;
 import java.util.regex.Pattern;
 
 public class TranslationTargetPathResolver {
-    private static final Pattern LANGUAGE_SUFFIX = Pattern.compile("(-[a-z]{2})+$");
-    private static final Pattern TWO_LETTER_LANGUAGE = Pattern.compile("[a-z]{2}");
+    private static final String LANGUAGE_TAG = "[a-z]{2}(?:-(?:[A-Z]{2}|[0-9]{3}))?";
+    private static final Pattern LANGUAGE_SUFFIX = Pattern.compile("(?:-" + LANGUAGE_TAG + ")+$");
+    private static final Pattern TARGET_LANGUAGE = Pattern.compile(LANGUAGE_TAG);
 
     public String resolve(String sourcePath, String targetLang, String requestedTargetPath) {
         if (requestedTargetPath != null && !requestedTargetPath.isBlank()) {
             return requestedTargetPath.trim();
         }
-        if (targetLang == null || !TWO_LETTER_LANGUAGE.matcher(targetLang).matches()) {
-            throw new IllegalArgumentException("targetLang must be two lowercase letters when targetPath is omitted");
+        if (targetLang == null || !TARGET_LANGUAGE.matcher(targetLang).matches()) {
+            throw new IllegalArgumentException(
+                "targetLang must be two lowercase letters with an optional region when targetPath is omitted"
+            );
         }
         String path = sourcePath.trim();
         int slash = path.lastIndexOf('/');
