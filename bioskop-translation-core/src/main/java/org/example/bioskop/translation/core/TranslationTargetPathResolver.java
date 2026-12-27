@@ -3,7 +3,7 @@ package org.example.bioskop.translation.core;
 import java.util.regex.Pattern;
 
 public class TranslationTargetPathResolver {
-    private static final String LANGUAGE_TAG = "[a-z]{2}(?:-(?:[A-Z]{2}|[0-9]{3}))?";
+    private static final String LANGUAGE_TAG = "[a-z]{2}(?:-(?:[A-Za-z]{2}|[0-9]{3}))?";
     private static final Pattern LANGUAGE_SUFFIX = Pattern.compile("(?:-" + LANGUAGE_TAG + ")+$");
     private static final Pattern TARGET_LANGUAGE = Pattern.compile(LANGUAGE_TAG);
 

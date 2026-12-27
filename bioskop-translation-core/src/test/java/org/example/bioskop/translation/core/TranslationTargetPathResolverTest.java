@@ -16,6 +16,13 @@ class TranslationTargetPathResolverTest {
     }
 
     @Test
+    void acceptsLowercaseRegionalTagsAndPreservesTheirCasing() {
+        assertEquals("/source/exercise-pt-br.srt", resolver.resolve("/source/exercise-en.srt", "pt-br", null));
+        assertEquals("/source/exercise-es-419.srt",
+            resolver.resolve("/source/exercise-pt-br.srt", "es-419", null));
+    }
+
+    @Test
     void rejectsPathSeparatorsInTargetLanguage() {
         assertThrows(IllegalArgumentException.class, () -> resolver.resolve("/source/exercise-en.srt", "es/ES", null));
     }
